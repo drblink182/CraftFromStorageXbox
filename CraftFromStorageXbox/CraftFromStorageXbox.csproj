@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <Version>1.0.0</Version>
+    <Nullable>disable</Nullable>
+    <!-- The DLL is what players install: no debug file beside it, and no path of the build machine inside it. -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <!-- Without this the SDK writes the git commit into the DLL, so the same source would give a
+         different file after every commit and the file tested would not be the file released. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <PlanetCrafterReferences Condition="'$(PlanetCrafterReferences)' == ''">$(MSBuildThisFileDirectory)../References</PlanetCrafterReferences>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx.Core" HintPath="$(PlanetCrafterReferences)/core/BepInEx.Core.dll" Private="false" />
+    <Reference Include="BepInEx.Unity.IL2CPP" HintPath="$(PlanetCrafterReferences)/core/BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(PlanetCrafterReferences)/core/0Harmony.dll" Private="false" />
+    <Reference Include="Il2CppInterop.Runtime" HintPath="$(PlanetCrafterReferences)/core/Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(PlanetCrafterReferences)/interop/Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(PlanetCrafterReferences)/interop/UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="Il2Cppmscorlib" HintPath="$(PlanetCrafterReferences)/interop/Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="Il2CppSystem.Core" HintPath="$(PlanetCrafterReferences)/interop/Il2CppSystem.Core.dll" Private="false" />
+    <Reference Include="Unity.Netcode.Runtime" HintPath="$(PlanetCrafterReferences)/interop/Unity.Netcode.Runtime.dll" Private="false" />
+    <Reference Include="Unity.TextMeshPro" HintPath="$(PlanetCrafterReferences)/interop/Unity.TextMeshPro.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(PlanetCrafterReferences)/interop/UnityEngine.UI.dll" Private="false" />
+    <Reference Include="Unity.InputSystem" HintPath="$(PlanetCrafterReferences)/interop/Unity.InputSystem.dll" Private="false" />
+  </ItemGroup>
+</Project>

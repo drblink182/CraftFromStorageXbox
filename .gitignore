@@ -1,0 +1,15 @@
+# Made from the game: BepInEx and the generated game assemblies the project is built against.
+References/
+
+# Build output.
+bin/
+obj/
+*.dll
+*.pdb
+
+# Logs from test sessions.
+Logs/
+DiagnosticRun*.log
+
+# Release packages.
+dist/
